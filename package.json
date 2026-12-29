@@ -1,0 +1,31 @@
+{
+  "name": "installment-payment-booklet",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "bun run --parallel --filter './apps/*' dev",
+    "dev:api": "bun run --cwd apps/api dev",
+    "dev:web": "bun run --cwd apps/web dev",
+    "db:generate": "bunx --bun prisma generate",
+    "db:migrate": "bunx --bun prisma migrate deploy --schema apps/api/prisma/schema.prisma",
+    "db:seed": "bun run apps/api/src/seed.ts",
+    "test": "bun test packages/domain",
+    "check": "bunx tsc --noEmit -p apps/api && bunx tsc --noEmit -p apps/web",
+    "build": "bun run --cwd apps/web build",
+    "test:sms": "bun test apps/api/tests/sms.test.ts apps/api/tests/sms-schedule.test.ts apps/api/tests/sms-delivery.test.ts",
+    "test:integration": "bun run scripts/test-integration.ts",
+    "docker:up": "bun run scripts/docker-up.ts",
+    "test:ui": "playwright test",
+    "build:win": "bun run scripts/build-windows.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "@types/bun": "^1.3.0",
+    "@types/node": "^24.0.0",
+    "prisma": "7.10.1",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,22 @@
+node_modules
+release
+data
+apps/api/src/generated
+apps/desktop/assets.gen.ts
+apps/web/dist
+
+# Local dependencies, credentials and generated output
+node_modules/
+.next/
+dist/
+build/
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.dump
+*.sqlite*
+*.db
+*.pem
+*.key
